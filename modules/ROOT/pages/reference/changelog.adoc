@@ -18,6 +18,29 @@ For more information, see link:{neo4j-docs-base-uri}/cypher-manual/25/queries/se
 [[neo4j-2026.12]]
 == Neo4j 2026.12
 
+=== New in Cypher 25
+
+[cols="2", options="header"]
+|===
+| Feature
+| Details
+
+a|
+[source, cypher]
+----
+RETURN ai.text.embed(resource, 'openai', { tokenSecretName: 'myToken', model: 'text-embedding-3-small' })
+
+RETURN ai.text.embed(resource, 'vertexai', { apiKeySecretName: 'myKey', ... })
+
+RETURN ai.text.embed(resource, 'bedrock-titan', { awsSecretName: 'myAwsCreds', ... })
+----
+| All `ai.*` functions and procedures that take a `configuration` map can now read provider credentials from the Neo4j Secrets Manager using the `tokenSecretName`, `apiKeySecretName`, and `awsSecretName` parameters, instead of passing `token`, `apiKey`, or `accessKeyId` and `secretAccessKey` as strings.
+
+See xref:secrets.adoc[].
+
+|===
+
+
 === Updated in Cypher 25
 
 [cols="2", options="header"]
