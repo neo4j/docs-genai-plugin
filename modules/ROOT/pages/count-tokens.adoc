@@ -61,7 +61,7 @@ This example counts the tokens in the plot of a movie using a specific provider 
 ----
 MATCH (m:Movie {title: 'The Matrix'})
 WITH m.plot AS plot, {
-  model: 'gpt-5-nano'
+  model: 'gpt-6-luna'
 } AS config
 RETURN ai.text.tokenCount(plot, 'OpenAI', config) AS tokenCount
 ----

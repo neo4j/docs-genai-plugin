@@ -45,7 +45,7 @@ WITH
   reduce(acc = '', item IN collect(movie) | acc + item + '\n') AS movies,  // <.>
   {
     token: $openaiToken,
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       instructions: 'Be short.'
     }
@@ -88,7 +88,7 @@ WITH
   {
     token: $azureOpenaiToken,
     resource: '<azure-openai-resource>',
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       instructions: 'Be short.'
     }
@@ -244,7 +244,7 @@ The example below aggregates product descriptions per product category and asks 
 MATCH (p:Product)
 WITH p, {
     token: $openaiToken,
-    model: 'gpt-5-nano'
+    model: 'gpt-6-luna'
   } AS config
 RETURN p.category AS category,
        ai.text.aggregateCompletion(
@@ -280,7 +280,7 @@ MATCH (p:Product)
 WITH p, {
     token: $azureOpenaiToken,
     resource: '<azure-openai-resource>',
-    model: 'gpt-5-nano'
+    model: 'gpt-6-luna'
   } AS config
 RETURN p.category AS category,
        ai.text.aggregateCompletion(
@@ -432,7 +432,7 @@ WITH
   reduce(acc = '', item IN collect(movie) | acc + item + '\n') AS movies,  // <.>
   {
     token: $openaiToken,
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       instructions: 'Be short.'
     }
@@ -485,7 +485,7 @@ WITH
   {
     token: $azureOpenaiToken,
     resource: '<azure-openai-resource>',
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       instructions: 'Be short.'
     }
@@ -550,7 +550,7 @@ Even if chat IDs are scoped to the API token that generated them, treat them as 
 WITH
   {
     token: $openaiToken,
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       instructions: 'Be short.'
     }
@@ -598,7 +598,7 @@ WITH
   {
     token: $azureOpenaiToken,
     resource: '<azure-openai-resource>',
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       instructions: 'Be short.'
     }
@@ -654,7 +654,7 @@ RETURN ai.text.completion(
   'OpenAI',
   {
     token: $openaiToken,
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       tools: [{
         type: 'web_search'
@@ -680,7 +680,7 @@ CALL(prompt) {
   WITH
   {
     token: $openaiToken,
-    model: 'gpt-5-nano'
+    model: 'gpt-6-luna'
   } AS config
   RETURN ai.text.completion(prompt, 'openai', config) AS response
 } IN CONCURRENT TRANSACTIONS OF 1 ROW
@@ -695,7 +695,7 @@ CYPHER runtime=parallel
 WITH
   {
     token: $openaiToken,
-    model: 'gpt-5-nano'
+    model: 'gpt-6-luna'
   } AS config,
   ['Name a movie', 'Name a book'] AS prompts
 UNWIND prompts AS prompt
@@ -736,7 +736,7 @@ You can generate text via the following providers:
 WITH
   {
     token: $openaiToken,
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       instructions: 'Be short.'
     },
@@ -789,7 +789,7 @@ WITH
   {
     token: $azureToken,
     resource: 'my-azure-openai-resource',
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       instructions: 'Be short.'
     },

@@ -61,7 +61,7 @@ WITH
   } AS schema,
   {
     token: $openaiToken,
-    model: 'gpt-5-nano'
+    model: 'gpt-6-luna'
   } AS conf
 RETURN
   ai.text.structuredCompletion(
@@ -290,7 +290,7 @@ WITH
   } AS schema,
   {
     token: $openaiToken,
-    model: 'gpt-5-nano'
+    model: 'gpt-6-luna'
   } AS conf
 RETURN
   ai.text.structuredCompletion(
@@ -532,7 +532,7 @@ WITH
   } AS schema,
   {
     token: $openaiToken,
-    model: 'gpt-5-nano'
+    model: 'gpt-6-luna'
   } AS conf
 RETURN
   ai.text.structuredCompletion(
@@ -746,7 +746,7 @@ The result is requested as a `MAP` listing the pain points and requested feature
 MATCH (r:Review)
 WITH r, {
     token: $openaiToken,
-    model: 'gpt-5-nano'
+    model: 'gpt-6-luna'
   } AS config
 RETURN ai.text.aggregateStructuredCompletion(
          r.comment,
@@ -785,7 +785,7 @@ MATCH (r:Review)
 WITH r, {
     token: $azureOpenaiToken,
     resource: '<azure-openai-resource>',
-    model: 'gpt-5-nano'
+    model: 'gpt-6-luna'
   } AS config
 RETURN ai.text.aggregateStructuredCompletion(
          r.comment,
@@ -925,7 +925,7 @@ RETURN ai.text.structuredCompletion(
   'OpenAI',
   {
     token: $openaiToken,
-    model: 'gpt-5-nano',
+    model: 'gpt-6-luna',
     vendorOptions: {
       tools: [{
         type: 'web_search'
