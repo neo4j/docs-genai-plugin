@@ -16,6 +16,7 @@ On Enterprise Edition, you can store these credentials in the Neo4j Secrets Mana
 == Installation
 
 **In link:https://neo4j.com/product/auradb/[Neo4j Aura]**, the GenAI plugin is enabled by default.
+Access to execute GenAI procedures and functions is controlled at the DBMS level using role-based access control (RBAC).
 
 **On self-managed instances**, you install the plugin by moving the `neo4j-genai-plugin-<version>.jar` file from `<NEO4J_HOME>/products` to `<NEO4J_HOME>/plugins`, or, if you are using Docker, by starting the Docker container with the extra parameter `--env NEO4J_PLUGINS='["genai"]'`.
 For more information, see link:{neo4j-docs-base-uri}/operations-manual/current/configuration/plugins/[Operations Manual -> Configure plugins].
